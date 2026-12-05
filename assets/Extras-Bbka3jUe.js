@@ -1,4 +1,4 @@
-import{r as l,j as s}from"./vendor-react-wO_Kuur-.js";import{C as a}from"./index-n9I7o6Eu.js";const d=[{id:"exam",icon:"📝",name:"ورقة امتحان",text:`س١: أوجد ناتج المشتقة الأولى للدالة د(س) = ٣س² + ٢س عندما س = ١.
+import{r as l,j as s}from"./vendor-react-wO_Kuur-.js";import{B as a}from"./index-BVuCIjxo.js";const d=[{id:"exam",icon:"📝",name:"ورقة امتحان",text:`س١: أوجد ناتج المشتقة الأولى للدالة د(س) = ٣س² + ٢س عندما س = ١.
 س٢: حل المعادلة: س² − ٥س + ٦ = ٠.
 س٣: أكمل: مجموع زوايا المثلث = ١٨٠ درجة.`},{id:"hw",icon:"📓",name:"واجب طالب",text:`الاسم: يوسف عادل.
 الواجب: حل مسائل الوحدة الثالثة صفحة ٤٥، أرقام ١ إلى ٨.
