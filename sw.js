@@ -1,22 +1,27 @@
 /* مكان — service worker
-   نسخة واحدة بتحل محل القديمة، وكاش قديم بيتشال عند التحديث. */
-const VERSION = 'makan-1';
+   كل المسارات بتتحسب من مكان الملف نفسه، فالتطبيق يشتغل تحت أي مجلد
+   (زي /makan/ على GitHub Pages) من غير ما نكتب المسار بإيدينا. */
+const BASE = new URL('./', self.location).href;
+const VERSION = 'makan-2';
 const CORE = `core-${VERSION}`;
 const RUNTIME = `rt-${VERSION}`;
 
+const INDEX = BASE + 'index.html';
+const OFFLINE = BASE + 'offline.html';
+
 const CORE_FILES = [
-    '/',
-    '/index.html',
-    '/offline.html',
-    '/manifest.webmanifest',
-    '/icons/icon-192.png',
-    '/icons/icon-512.png',
-];
+    BASE,
+    INDEX,
+    OFFLINE,
+    BASE + 'manifest.webmanifest',
+    BASE + 'icons/icon-192.png',
+    BASE + 'icons/icon-512.png',
+].map((u) => new Request(u, { cache: 'reload' }));
 
 self.addEventListener('install', (event) => {
     event.waitUntil((async () => {
         const cache = await caches.open(CORE);
-        await Promise.all(CORE_FILES.map((u) => cache.add(new Request(u, { cache: 'reload' })).catch(() => null)));
+        await Promise.all(CORE_FILES.map((req) => cache.add(req).catch(() => null)));
     })());
 });
 
@@ -39,18 +44,21 @@ self.addEventListener('fetch', (event) => {
     if (req.method !== 'GET') return;
     const url = new URL(req.url);
     if (url.origin !== self.location.origin) return;
+    if (!url.pathname.startsWith(new URL(BASE).pathname)) return;
 
-    // صفحات: من الشبكة الأول، ولو مفيش نت نرجع نسخة محفوظة ثم صفحة عدم الاتصال
+    // صفحات: من الشبكة الأول، ولو مفيش نت نرجع هيكل التطبيق المحفوظ ثم صفحة عدم الاتصال
     if (req.mode === 'navigate') {
         event.respondWith((async () => {
             try {
                 const fresh = await fetch(req);
-                const cache = await caches.open(CORE);
-                cache.put('/index.html', fresh.clone()).catch(() => null);
+                if (fresh && fresh.ok) {
+                    const cache = await caches.open(CORE);
+                    cache.put(INDEX, fresh.clone()).catch(() => null);
+                }
                 return fresh;
             } catch (e) {
                 const cache = await caches.open(CORE);
-                return (await cache.match('/index.html')) || (await cache.match('/offline.html')) || Response.error();
+                return (await cache.match(INDEX)) || (await cache.match(OFFLINE)) || Response.error();
             }
         })());
         return;

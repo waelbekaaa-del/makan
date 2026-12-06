@@ -25,7 +25,7 @@
   .mk-pwa .no{background:rgba(255,255,255,.16);color:#fff}
   @media (min-width:900px){ .mk-pwa{inset-inline:auto;right:24px;left:auto;max-width:420px} }
 </style>
-  <script type="module" crossorigin src="/makan/assets/index-DioF5Shr.js"></script>
+  <script type="module" crossorigin src="/makan/assets/index-Djh-Y_7g.js"></script>
   <link rel="modulepreload" crossorigin href="/makan/assets/vendor-react-wO_Kuur-.js">
   <link rel="stylesheet" crossorigin href="/makan/assets/index-6QL31Y6-.css">
 </head>
@@ -68,7 +68,9 @@
   /* ---- تحديث النسخة ---- */
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/sw.js').then(function (reg) {
+      var mf = document.querySelector('link[rel="manifest"]');
+      var swUrl = mf ? mf.href.replace(/[^/]*$/, 'sw.js') : 'sw.js';
+      navigator.serviceWorker.register(swUrl).then(function (reg) {
         function offer(worker) {
           $('mk-pwa-update').classList.add('on');
           $('mk-pwa-update-btn').onclick = function () {
